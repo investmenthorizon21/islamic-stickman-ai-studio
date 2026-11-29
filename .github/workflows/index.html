@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071f1b">
+  <title>Islamic Stickman AI Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">☾</div>
+    <div><h1>Islamic Stickman Studio</h1><p>Daily reminders · Animated stories</p></div>
+    <span class="local-tag">LOCAL PROJECT</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor">
+      <div class="eyebrow">CREATE A VIDEO</div>
+      <h2>Today's Islamic reminder</h2>
+      <label for="quote">Quote or topic</label>
+      <textarea id="quote" rows="4" placeholder="Example: Allah knows the struggles you never speak about."></textarea>
+
+      <div class="two-col">
+        <div>
+          <label for="category">Category</label>
+          <select id="category">
+            <option>Sabr (Patience)</option><option>Tawakkul (Trust in Allah)</option>
+            <option>Salah (Prayer)</option><option>Dua</option><option>Hope</option>
+            <option>Gratitude</option><option>Akhirah</option><option>General reminder</option>
+          </select>
+        </div>
+        <div>
+          <label for="character">Character style</label>
+          <select id="character">
+            <option value="faceless">Faceless stickman</option>
+            <option value="face">Character with face (2D)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="source">Source / reference (optional)</label>
+      <input id="source" placeholder="Add verified Quran or Hadith reference, if applicable">
+
+      <div class="actions">
+        <button class="primary" id="previewBtn">Create preview</button>
+        <button class="secondary" id="promptBtn">Prepare Claude prompt</button>
+      </div>
+      <p class="hint">This first version creates a sample animated preview locally. Claude API automation is not connected yet.</p>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-head"><div><div class="eyebrow">VIDEO PREVIEW</div><h2>Scene preview</h2></div><span class="format">9:16 · Vertical</span></div>
+      <div class="stage" id="stage">
+        <div class="sky-glow"></div><div class="moon">☾</div>
+        <div class="stars">✦　·　✧　　 ·　✦</div>
+        <div class="mosque"><div class="dome"></div><div class="minaret m1"></div><div class="minaret m2"></div><div class="mosque-body"></div></div>
+        <div class="ground"></div>
+        <div class="character faceless" id="characterArt">
+          <div class="head"><span class="eyes"></span></div><div class="body"></div>
+          <div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div>
+        </div>
+        <div class="quote-overlay" id="quoteOverlay">Your reminder will appear here</div>
+        <div class="scene-caption" id="sceneCaption">A moment of reflection</div>
+      </div>
+      <div class="preview-controls">
+        <button class="secondary" id="playBtn">▶ Play scene</button>
+        <button class="secondary" id="stopBtn">■ Stop</button>
+      </div>
+    </section>
+
+    <section class="panel library">
+      <div class="library-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Quote library</h2></div><span class="count" id="count">0 saved</span></div>
+      <div class="library-add">
+        <input id="quickQuote" placeholder="Save another quote...">
+        <button class="primary small" id="saveBtn">Save quote</button>
+      </div>
+      <div id="quoteList" class="quote-list"><p class="empty">Your saved quotes will appear here.</p></div>
+    </section>
+
+    <section class="panel claude-panel">
+      <div class="eyebrow">CLAUDE WORKFLOW</div>
+      <h2>AI director hand-off</h2>
+      <p>Use the button above to prepare a detailed prompt. Open Claude Free, paste the prompt, and ask it to create the scene plan. In this starter version, this hand-off is manual because Claude's free chat does not provide an API connection to the website.</p>
+      <div class="note">Next development milestone: connect a free-compatible AI option or a user-provided model endpoint securely, then let the app read Claude's scene plan automatically where API access is available.</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
